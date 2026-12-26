@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio — Salvatore · Casa Italiana</title>
+  <meta name="description" content="Cardápio oficial da Salvatore — Casa Italiana. Massas frescas, pratos principais, risotos, pizzas artesanais e sobremesas." />
+  <meta name="theme-color" content="#081730" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #040c1a;
+      --bg-card: #081730;
+      --cream: #eae2d3;
+      --cream-hover: #f5f0e8;
+      --gold: #9b8554;
+      --gold-soft: #c9b483;
+      --text-light: #f5f0e8;
+      --text-dark: #081730;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      color: var(--text-light);
+      font-family: 'Crimson Text', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 23, 48, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(155, 133, 84, 0.25);
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--cream);
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 226, 211, 0.24);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(234, 226, 211, 0.1);
+      border-color: var(--gold-soft);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.02em;
+    }
+
+    .reserve-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--cream);
+      color: var(--text-dark);
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.18s ease;
+    }
+
+    .reserve-pill:hover {
+      background: var(--cream-hover);
+    }
+
+    .nav-strip {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-strip::-webkit-scrollbar { display: none; }
+
+    .nav-chip {
+      flex: 0 0 auto;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cream);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(234, 226, 211, 0.08);
+      border: 1px solid rgba(155, 133, 84, 0.3);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-chip:hover {
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    .menu-stream {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .menu-page {
+      scroll-margin-top: 112px;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(155, 133, 84, 0.32);
+    }
+
+    .menu-page img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .bottom-cta {
+      margin-top: 12px;
+      padding: 24px 20px;
+      background: var(--bg-card);
+      border: 1px solid rgba(155, 133, 84, 0.3);
+      border-radius: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bottom-cta p {
+      font-size: 19px;
+      color: var(--cream);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      padding: 13px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.18s ease;
+    }
+
+    .cta-btn.primary {
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    .cta-btn.primary:hover {
+      background: var(--cream-hover);
+      transform: translateY(-1px);
+    }
+
+    .cta-btn.secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(234, 226, 211, 0.35);
+    }
+
+    .cta-btn.secondary:hover {
+      background: rgba(234, 226, 211, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-btn" href="index.html">← Voltar</a>
+      <span class="brand-title">Cardápio</span>
+      <a class="reserve-pill" href="https://reservation.getin.app/g1gd0X6w" target="_blank" rel="noopener noreferrer">Reservar</a>
+    </div>
+    <nav class="nav-strip" aria-label="Seções do cardápio">
+      <a class="nav-chip" href="#entradas">Entradas</a>
+      <a class="nav-chip" href="#principais">Pratos Principais</a>
+      <a class="nav-chip" href="#risotos">Risotos</a>
+      <a class="nav-chip" href="#pizzas">Pizzas</a>
+      <a class="nav-chip" href="#saladas">Saladas &amp; Infantil</a>
+      <a class="nav-chip" href="#sobremesas">Sobremesas</a>
+    </nav>
+  </header>
+
+  <main class="menu-stream">
+    <figure class="menu-page" id="entradas">
+      <img src="cardapio/01-entradas.jpg" alt="Salvatore — Entradas" loading="eager" />
+    </figure>
+
+    <figure class="menu-page" id="principais">
+      <img src="cardapio/03-pratos-principais.jpg" alt="Salvatore — Pratos principais" loading="lazy" />
+    </figure>
+
+    <figure class="menu-page" id="risotos">
+      <img src="cardapio/04-risotos.jpg" alt="Salvatore — Risotos" loading="lazy" />
+    </figure>
+
+    <figure class="menu-page" id="pizzas">
+      <img src="cardapio/05-pizzas-1.jpg" alt="Salvatore — Pizzas (parte 1)" loading="lazy" />
+    </figure>
+
+    <figure class="menu-page">
+      <img src="cardapio/06-pizzas-2.jpg" alt="Salvatore — Pizzas (parte 2)" loading="lazy" />
+    </figure>
+
+    <figure class="menu-page" id="saladas">
+      <img src="cardapio/07-saladas-infantil.jpg" alt="Salvatore — Saladas e infantil" loading="lazy" />
+    </figure>
+
+    <figure class="menu-page" id="sobremesas">
+      <img src="cardapio/08-sobremesas.jpg" alt="Salvatore — Sobremesas" loading="lazy" />
+    </figure>
+
+    <section class="bottom-cta">
+      <p>Já escolheu o seu prato?</p>
+      <div class="cta-row">
+        <a class="cta-btn primary" href="https://reservation.getin.app/g1gd0X6w" target="_blank" rel="noopener noreferrer">Reservar Mesa</a>
+        <a class="cta-btn secondary" href="https://wa.me/5521992853535?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20e%20gostaria%20de%20falar%20com%20a%20Salvatore." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
